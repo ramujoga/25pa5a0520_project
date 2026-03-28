@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Food</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background: #141412;
+        }
+
+        h1 {
+            color: #e12a0a;
+        }
+
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .menu-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 220px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-item h3 {
+            margin: 10px 0 5px;
+        }
+
+        .menu-item p {
+            margin: 5px 0;
+        }
+
+        .order-btn {
+            background: #ff5722;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .order-btn:hover {
+            background: #e64a19;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Select Your Food</h1>
+    <div class="menu">
+
+        <div class="menu-item">
+            <h3>Pizza</h3>
+            <p>Price: ₹250</p>
+            <button class="order-btn" onclick="placeOrder('Pizza')">Order Pizza</button>
+        </div>
+
+        <div class="menu-item">
+            <h3>Burger</h3>
+            <p>Price: ₹150</p>
+            <button class="order-btn" onclick="placeOrder('Burger')">Order Burger</button>
+        </div>
+
+        <div class="menu-item">
+            <h3>Ice Cream</h3>
+            <p>Price: ₹100</p>
+            <button class="order-btn" onclick="placeOrder('Ice Cream')">Order Ice Cream</button>
+        </div>
+
+        <div class="menu-item">
+            <h3>Sandwich</h3>
+            <p>Price: ₹120</p>
+            <button class="order-btn" onclick="placeOrder('Sandwich')">Order Sandwich</button>
+        </div>
+
+    </div>
+
+    <script>
+        function placeOrder(item) {
+            const menu = {
+                "Pizza": 250,
+                "Burger": 150,
+                "Ice Cream": 100,
+                "Sandwich": 120
+            };
+            localStorage.setItem('orderItem', item);
+            localStorage.setItem('orderPrice', menu[item]);
+            window.location.href = 'thankyou.html';
+        }
+    </script>
+</body>
+
+</html>

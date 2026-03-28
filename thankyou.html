@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #141411;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* BOX CONTAINER */
+        .container {
+            background: #1f1f1b;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            width: 350px;
+        }
+
+        h1 {
+            color: #4CAF50;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 18px;
+            color: #e0e0e0;
+            margin: 10px 0;
+        }
+
+        .bold {
+            font-weight: bold;
+            color: #ff9800;
+        }
+
+        .highlight {
+            color: #00e5ff;
+            font-weight: bold;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff5722, #ff9800);
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(45deg, #e64a19, #f57c00);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- MAIN BOX -->
+    <div class="container">
+        <h1> Thank You for Your Order!</h1>
+
+        <div id="order-details">
+            <p>You ordered: <span class="bold" id="food-name"></span></p>
+            <p>Total cost: <span class="highlight" id="food-price"></span> ₹</p>
+            <p style="color:#90caf9;">Your order will reach you within 15 minutes.</p>
+
+            <button class="btn" onclick="goHome()">Back to Home</button>
+        </div>
+    </div>
+
+    <script>
+        const item = localStorage.getItem('orderItem');
+        const price = localStorage.getItem('orderPrice');
+
+        if (item && price) {
+            document.getElementById('food-name').textContent = item;
+            document.getElementById('food-price').textContent = price;
+        } else {
+            document.getElementById('order-details').innerHTML = '<p style="color:red;">No order found!</p>';
+        }
+
+        function goHome() {
+            window.location.href = 'index.html';
+        }
+    </script>
+
+</body>
+
+</html>
